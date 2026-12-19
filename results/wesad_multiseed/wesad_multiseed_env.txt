@@ -1,0 +1,47 @@
+WESAD Multi-Seed LOSO Experiment (Seeds 42–46) — Execution Environment & Timings
+================================================================================
+Python: 3.12.4
+OS: Linux-6.12.20-amd64-desktop-rolling-x86_64-with-glibc2.38
+CPU: Intel(R) Core(TM) i7-3632QM CPU @ 2.20GHz (4 cores / 8 threads, x86_64)
+Device: CPU only (OMP_NUM_THREADS=4, MKL_NUM_THREADS=4, MPLBACKEND=Agg)
+Packages:
+  torch:        2.8.0+cpu
+  lightgbm:     4.6.0
+  xgboost:      3.3.0
+  scikit-learn: 1.6.1
+  numpy:        2.0.2
+  pandas:       2.2.2
+  scipy:        1.18.0
+
+Preprocessing (wesad/main.py on official WESAD.zip):
+  Subjects processed: 15 (S2–S11, S13–S17)
+  Total valid windows: 4,419
+  Preprocessing runtime: 500 s (~8m 20s)
+
+Seed 42 Parity Check vs Published results/wesad_loso_*.csv:
+  lightgbm: max|d_acc| = 0.000000, max|d_f1| = 0.000000
+  xgboost:  max|d_acc| = 0.000000, max|d_f1| = 0.000000
+  gru:      max|d_acc| = 0.000000, max|d_f1| = 0.000000
+
+Per-Run Timings (seconds):
+   model  seed  duration_s  mean_acc  mean_f1                             note
+lightgbm    42       41.50  0.612650 0.496121 parity check: max|diff|=0.000000
+ xgboost    42       59.30  0.658971 0.520569 parity check: max|diff|=0.000000
+     gru    42      352.80  0.617623 0.495230 parity check: max|diff|=0.000000
+lightgbm    43       44.45  0.612650 0.496121                               ok
+ xgboost    43       58.79  0.658971 0.520569                               ok
+     gru    43      357.93  0.624333 0.503267                               ok
+lightgbm    44       37.86  0.612650 0.496121                               ok
+ xgboost    44       58.31  0.658971 0.520569                               ok
+     gru    44      352.70  0.627129 0.510470                               ok
+lightgbm    45       44.15  0.612650 0.496121                               ok
+ xgboost    45       60.11  0.658971 0.520569                               ok
+     gru    45      353.42  0.621484 0.502887                               ok
+lightgbm    46       36.45  0.612650 0.496121                               ok
+ xgboost    46       58.94  0.658971 0.520569                               ok
+     gru    46      355.59  0.628498 0.517531                               ok
+
+Total runtime for seeds 43–46 (12 runs): 1818.7 s (30.3 min)
+Note: LightGBM and XGBoost use subsample=1.0 and colsample_bytree=1.0 (default in repository scripts),
+so their predictions are identical across random_state values (sd_across_seeds = 0.0000).
+GRU varies across seeds due to random weight initialization and DataLoader mini-batch shuffling.

@@ -1,6 +1,8 @@
 # Raw dataset archives and files (download from the original sources; see README, "Data access")
 datasets/*.zip
 datasets/*.mat
+datasets/WESAD/
+datasets/DREAMER/
 **/*.pkl
 *.mat
 
