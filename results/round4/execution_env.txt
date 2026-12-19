@@ -1,0 +1,18 @@
+Round 4 Synchronized DREAMER Experiment — Execution Environment
+===============================================================
+Python: 3.12.4
+OS: Linux-6.12.20-amd64-desktop-rolling-x86_64-with-glibc2.38
+CPU: Intel(R) Core(TM) i7-3632QM CPU @ 2.20GHz (4 cores / 8 threads, x86_64)
+Device: CPU only (OMP_NUM_THREADS=4, MKL_NUM_THREADS=4)
+Packages:
+  torch: 2.8.0+cpu
+  numpy: 2.0.2
+  pandas: 2.2.2
+  scikit-learn: 1.6.1
+  scipy: 1.18.0
+Runtimes:
+  Feature extraction (--check, 23 subjects x 18 clips): 2024 s (~33m 44s)
+  Seed 42 (6 arms x 23 folds): 11106 s (3h 05m 06s)
+  Seeds 43-46 (4 seeds x 6 arms x 23 folds): 28925 s (8h 02m 05s)
+  Total training time (5 seeds, 690 folds): 40031 s (~11h 07m 11s)
+  Grand total (extraction + training): ~11h 41m

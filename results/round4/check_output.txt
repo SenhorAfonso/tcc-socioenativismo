@@ -1,0 +1,6 @@
+sequences=414 subjects=23 windows/sequence min/median/max=12/36/77
+EEG feature dim=98  ECG feature dim=11  EEG==ECG window counts: True
+ECG NaN fraction per feature (last 3 = HR, SDNN, RMSSD): [0. 0. 0. 0. 0. 0. 0. 0. 0. 0. 0.]
+median HR (bpm), SDNN (ms), RMSSD (ms): [70.6 42.2 41.5]
+ratings per dimension: min/max [1. 1. 1.] [5. 5. 5.]  mean [2.95 3.23 3.37]
+extraction_time_s=2024
